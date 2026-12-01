@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@yield('title', 'ORDERIN!')</title>
+@yield('head')
+@include('layouts.css')
+</head>
+<body>
+<header class="top">
+    <a class="logo" href="{{ route('menu') }}">ORDERIN!</a>
+    @if(session('meja'))
+        <span class="chip">Meja {{ session('meja') }}</span>
+    @else
+        <span class="chip mute">Scan QR di meja</span>
+    @endif
+</header>
+<main class="wrap">
+    @if(session('ok'))<div class="ok">{{ session('ok') }}</div>@endif
+    @if($errors->any())
+        <div class="err" role="alert">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
+    @endif
+    @yield('content')
+</main>
+</body>
+</html>

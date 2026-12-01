@@ -1,18 +1,44 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminMenuController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PembeliController;
+use App\Http\Middleware\AdminOnly;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
+Route::get('/', fn () => redirect()->route('menu'));
 
-Route::get('/', function () {
-    return view('welcome');
+// Pembeli
+Route::get('/m/{meja}', [PembeliController::class, 'scan'])->name('scan');
+Route::get('/daftar', [AuthController::class, 'formDaftar'])->name('login');
+Route::post('/daftar', [AuthController::class, 'daftar'])->name('daftar');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/menu', [PembeliController::class, 'menu'])->name('menu');
+    Route::post('/keranjang/tambah', [PembeliController::class, 'tambah'])->name('keranjang.tambah');
+    Route::get('/keranjang', [PembeliController::class, 'keranjang'])->name('keranjang');
+    Route::post('/keranjang', [PembeliController::class, 'simpanKeranjang'])->name('keranjang.simpan');
+    Route::get('/bayar/{order}', [PembeliController::class, 'bayar'])->name('bayar');
+    Route::post('/bayar/{order}/simulasi', [PembeliController::class, 'simulasiBayar'])->name('bayar.simulasi');
+    Route::get('/pesanan/{order}', [PembeliController::class, 'status'])->name('status');
+    Route::get('/riwayat', [PembeliController::class, 'riwayat'])->name('riwayat');
+});
+
+// Admin
+Route::get('/admin/login', [AuthController::class, 'formAdmin'])->name('admin.login');
+Route::post('/admin/login', [AuthController::class, 'loginAdmin'])->middleware('throttle:5,1');
+
+Route::middleware(AdminOnly::class)->prefix('admin')->name('admin.')->group(function () {
+    Route::post('/keluar', [AuthController::class, 'logoutAdmin'])->name('keluar');
+    Route::get('/', [AdminController::class, 'pesanan'])->name('pesanan');
+    Route::post('/pesanan/{order}/status', [AdminController::class, 'ubahStatus'])->name('status');
+    Route::post('/pesanan/{order}/batal', [AdminController::class, 'batal'])->name('batal');
+    Route::get('/laporan', [AdminController::class, 'laporan'])->name('laporan');
+    Route::get('/menu', [AdminMenuController::class, 'index'])->name('menu');
+    Route::get('/menu/baru', [AdminMenuController::class, 'create'])->name('menu.baru');
+    Route::post('/menu', [AdminMenuController::class, 'store'])->name('menu.simpan');
+    Route::get('/menu/{menu}/ubah', [AdminMenuController::class, 'edit'])->name('menu.ubah');
+    Route::post('/menu/{menu}', [AdminMenuController::class, 'update'])->name('menu.perbarui');
+    Route::post('/menu/{menu}/toggle', [AdminMenuController::class, 'toggle'])->name('menu.toggle');
 });

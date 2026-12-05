@@ -2,9 +2,7 @@
 @section('title', 'Menu')
 @section('content')
 <h1>Pilih menu</h1>
-@unless(session('meja'))
-    <div class="err">Nomor meja belum terbaca. Scan QR di meja Anda sebelum checkout.</div>
-@endunless
+@include('meja-form')
 <div class="tabs">
     <a class="chip {{ $kategori ? 'mute' : '' }}" href="{{ route('menu') }}">Semua</a>
     @foreach($daftarKategori as $k)

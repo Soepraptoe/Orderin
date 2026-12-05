@@ -13,7 +13,7 @@
     @if(session('meja'))
         <span class="chip">Meja {{ session('meja') }}</span>
     @else
-        <span class="chip mute">Scan QR di meja</span>
+        <span class="chip mute">Isi nomor meja</span>
     @endif
 </header>
 <main class="wrap">

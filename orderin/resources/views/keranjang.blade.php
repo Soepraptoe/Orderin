@@ -2,6 +2,9 @@
 @section('title', 'Keranjang')
 @section('content')
 <h1>Keranjang</h1>
+@unless(session('meja'))
+    @include('meja-form')
+@endunless
 @if(empty($baris))
     <p>Keranjang masih kosong.</p>
     <a class="btn penuh" href="{{ route('menu') }}">Pilih menu</a>

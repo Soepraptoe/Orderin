@@ -15,6 +15,7 @@ Route::get('/daftar', [AuthController::class, 'formDaftar'])->name('login');
 Route::post('/daftar', [AuthController::class, 'daftar'])->name('daftar');
 
 Route::middleware('auth')->group(function () {
+    Route::post('/meja', [PembeliController::class, 'simpanMeja'])->name('meja.simpan');
     Route::get('/menu', [PembeliController::class, 'menu'])->name('menu');
     Route::post('/keranjang/tambah', [PembeliController::class, 'tambah'])->name('keranjang.tambah');
     Route::get('/keranjang', [PembeliController::class, 'keranjang'])->name('keranjang');

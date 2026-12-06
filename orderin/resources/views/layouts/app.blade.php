@@ -7,7 +7,7 @@
 @yield('head')
 @include('layouts.css')
 </head>
-<body>
+<body class="@yield('body-class')">
 <header class="top">
     <a class="logo" href="{{ route('menu') }}">ORDERIN!</a>
     @if(session('meja'))

@@ -91,8 +91,10 @@ form.inline{display:inline}
 .brand-mark svg{width:15px;height:15px;fill:var(--ink)}
 .brand-dot{color:var(--lime)}
 .nav-actions{display:flex;align-items:center;gap:8px}
-.round-action{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(18,18,18,.56);display:grid;place-items:center;backdrop-filter:blur(10px)}
+.round-action{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(18,18,18,.56);display:grid;place-items:center;backdrop-filter:blur(10px);cursor:pointer}
 .round-action svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.logout-menu{height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(18,18,18,.56);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 12px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.logout-menu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .table-pill{height:40px;padding:0 14px;border-radius:999px;background:var(--lime);color:var(--ink);display:inline-flex;align-items:center;font-size:12px;font-weight:800}
 .hero-copy{max-width:1200px;height:204px;margin:auto;padding:0 32px 20px;display:flex;flex-direction:column;justify-content:flex-end}
 .hero-tags{display:flex;gap:8px;margin-bottom:4px}
@@ -137,6 +139,8 @@ form.inline{display:inline}
     .menu-hero{height:220px}
     .menu-nav{height:58px;padding:0 16px}
     .round-action:first-child{display:none}
+    .logout-menu{width:40px;padding:0}
+    .logout-menu span{display:none}
     .hero-copy{height:162px;padding:0 16px 16px}
     .hero-copy h1{font-size:22px;line-height:28px}
     .tenant-list{padding:0 16px}

@@ -26,6 +26,13 @@
             <a class="round-action" href="{{ route('keranjang') }}" aria-label="Keranjang">
                 <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 7H6M9 20h.01M17 20h.01"/></svg>
             </a>
+            <form method="POST" action="{{ route('keluar') }}">
+                @csrf
+                <button type="submit" class="logout-menu" aria-label="Keluar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-9h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></svg>
+                    <span>Keluar</span>
+                </button>
+            </form>
         </div>
     </div>
     <div class="hero-copy">

@@ -119,7 +119,16 @@ class AuthenticationTest extends TestCase
             ->assertDontSee('QR Kantin Kampus')
             ->assertDontSee('Pilihan favorit yang siap melengkapi aktivitas Anda di kampus.')
             ->assertDontSee('Cari Semua Tenant')
+            ->assertSee('aria-label="Keluar"', false)
             ->assertDontSee('name="meja"', false);
+
+        $this->get(route('keranjang'))
+            ->assertOk()
+            ->assertDontSee('aria-label="Keluar"', false);
+
+        $this->post(route('keluar'))
+            ->assertRedirect(route('login'));
+        $this->assertGuest();
 
         $this->post('/meja', ['meja' => 12])->assertNotFound();
 

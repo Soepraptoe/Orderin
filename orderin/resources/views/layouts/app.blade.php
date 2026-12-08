@@ -14,11 +14,6 @@
         @if(session('meja'))
             <span class="chip">Meja {{ session('meja') }}</span>
         @endif
-        @auth
-            @if(auth()->user()->role === 'pembeli')
-                <form class="inline" method="POST" action="{{ route('keluar') }}">@csrf<button class="btn ghost kecil">Keluar</button></form>
-            @endif
-        @endauth
     </header>
 @endif
 <main class="wrap">

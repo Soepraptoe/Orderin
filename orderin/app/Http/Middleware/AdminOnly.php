@@ -10,8 +10,12 @@ class AdminOnly
     public function handle(Request $request, Closure $next)
     {
         $user = $request->user();
-        if (!$user || $user->role !== 'admin') {
-            return redirect()->route('admin.login');
+        if (!$user) {
+            return redirect()->guest(route('login'));
+        }
+
+        if ($user->role !== 'admin') {
+            return redirect()->route('menu');
         }
         return $next($request);
     }

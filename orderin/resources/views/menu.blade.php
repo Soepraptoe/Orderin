@@ -20,7 +20,11 @@
             <a class="round-action" href="{{ route('riwayat') }}" aria-label="Riwayat pesanan">
                 <svg viewBox="0 0 24 24"><path d="M12 6v6l4 2M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
             </a>
-            <span class="table-pill">{{ session('meja') ? '#'.str_pad(session('meja'), 3, '0', STR_PAD_LEFT) : 'PILIH MEJA' }}</span>
+            @if(session('meja'))
+                <span class="table-pill">#{{ str_pad(session('meja'), 3, '0', STR_PAD_LEFT) }}</span>
+            @else
+                <span class="table-pill">SCAN QR MEJA</span>
+            @endif
             <a class="round-action" href="{{ route('keranjang') }}" aria-label="Keranjang">
                 <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 7H6M9 20h.01M17 20h.01"/></svg>
             </a>
@@ -54,9 +58,7 @@
     @if($errors->any())<div class="err menu-alert">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
 
     @unless(session('meja'))
-        <div class="table-picker">
-            @include('meja-form')
-        </div>
+        <p class="muted menu-alert">Scan QR di meja untuk mengisi nomor meja otomatis sebelum checkout.</p>
     @endunless
 
     <section class="tenant-card">

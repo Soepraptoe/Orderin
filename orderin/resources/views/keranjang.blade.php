@@ -3,7 +3,7 @@
 @section('content')
 <h1>Keranjang</h1>
 @unless(session('meja'))
-    @include('meja-form')
+    <p class="muted">Scan QR di meja untuk mengisi nomor meja otomatis sebelum checkout.</p>
 @endunless
 @if(empty($baris))
     <p>Keranjang masih kosong.</p>
@@ -23,7 +23,7 @@
         </div>
     @endforeach
     <div class="baris"><b>Total</b><b>Rp {{ number_format($total, 0, ',', '.') }}</b></div>
-    <button class="btn penuh" name="aksi" value="checkout">Checkout</button>
+    <button class="btn penuh" name="aksi" value="checkout" {{ session('meja') ? '' : 'disabled' }}>Checkout</button>
     <button class="btn ghost penuh" name="aksi" value="perbarui">Perbarui keranjang</button>
 </form>
 <p class="muted" style="margin-top:12px"><a href="{{ route('menu') }}">Tambah menu lain</a></p>

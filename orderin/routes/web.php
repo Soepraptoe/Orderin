@@ -11,11 +11,13 @@ Route::get('/', fn () => redirect()->route('menu'));
 
 // Pembeli
 Route::get('/m/{meja}', [PembeliController::class, 'scan'])->name('scan');
-Route::get('/daftar', [AuthController::class, 'formDaftar'])->name('login');
+Route::get('/login', [AuthController::class, 'formLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::get('/daftar', [AuthController::class, 'formDaftar'])->name('daftar.form');
 Route::post('/daftar', [AuthController::class, 'daftar'])->name('daftar');
+Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('keluar');
 
 Route::middleware('auth')->group(function () {
-    Route::post('/meja', [PembeliController::class, 'simpanMeja'])->name('meja.simpan');
     Route::get('/menu', [PembeliController::class, 'menu'])->name('menu');
     Route::post('/keranjang/tambah', [PembeliController::class, 'tambah'])->name('keranjang.tambah');
     Route::get('/keranjang', [PembeliController::class, 'keranjang'])->name('keranjang');
@@ -26,12 +28,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/riwayat', [PembeliController::class, 'riwayat'])->name('riwayat');
 });
 
-// Admin
-Route::get('/admin/login', [AuthController::class, 'formAdmin'])->name('admin.login');
-Route::post('/admin/login', [AuthController::class, 'loginAdmin'])->middleware('throttle:5,1');
+// Redirect older admin login links to the shared login page.
+Route::get('/admin/login', fn () => redirect()->route('login'))->name('admin.login');
 
 Route::middleware(AdminOnly::class)->prefix('admin')->name('admin.')->group(function () {
-    Route::post('/keluar', [AuthController::class, 'logoutAdmin'])->name('keluar');
     Route::get('/', [AdminController::class, 'pesanan'])->name('pesanan');
     Route::post('/pesanan/{order}/status', [AdminController::class, 'ubahStatus'])->name('status');
     Route::post('/pesanan/{order}/batal', [AdminController::class, 'batal'])->name('batal');

@@ -8,18 +8,25 @@
 @include('layouts.css')
 </head>
 <body class="@yield('body-class')">
-<header class="top">
-    <a class="logo" href="{{ route('menu') }}">ORDERIN!</a>
-    @if(session('meja'))
-        <span class="chip">Meja {{ session('meja') }}</span>
-    @else
-        <span class="chip mute">Isi nomor meja</span>
-    @endif
-</header>
+@if(!request()->routeIs('login'))
+    <header class="top">
+        <a class="logo" href="{{ route('menu') }}">ORDERIN!</a>
+        @if(session('meja'))
+            <span class="chip">Meja {{ session('meja') }}</span>
+        @endif
+        @auth
+            @if(auth()->user()->role === 'pembeli')
+                <form class="inline" method="POST" action="{{ route('keluar') }}">@csrf<button class="btn ghost kecil">Keluar</button></form>
+            @endif
+        @endauth
+    </header>
+@endif
 <main class="wrap">
-    @if(session('ok'))<div class="ok">{{ session('ok') }}</div>@endif
-    @if($errors->any())
-        <div class="err" role="alert">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
+    @if(!request()->routeIs('login'))
+        @if(session('ok'))<div class="ok">{{ session('ok') }}</div>@endif
+        @if($errors->any())
+            <div class="err" role="alert">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
+        @endif
     @endif
     @yield('content')
 </main>

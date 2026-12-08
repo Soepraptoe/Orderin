@@ -23,21 +23,6 @@ class PembeliController extends Controller
         return redirect()->route('menu');
     }
 
-    // Satu QR untuk semua meja: pembeli mengisi nomor mejanya sendiri.
-    public function simpanMeja(Request $request)
-    {
-        $data = $request->validate([
-            'meja' => 'required|integer|min:1|max:' . self::MAKS_MEJA,
-        ], [
-            'meja.required' => 'Isi nomor meja Anda.',
-            'meja.integer' => 'Nomor meja harus berupa angka.',
-            'meja.min' => 'Nomor meja tidak valid.',
-            'meja.max' => 'Nomor meja tidak valid (maksimal ' . self::MAKS_MEJA . ').',
-        ]);
-        session(['meja' => (int) $data['meja']]);
-        return back()->with('ok', 'Nomor meja disimpan: ' . $data['meja'] . '.');
-    }
-
     public function menu(Request $request)
     {
         Order::bereskanKedaluwarsa();
@@ -104,7 +89,7 @@ class PembeliController extends Controller
         $meja = session('meja');
 
         if (!$meja) {
-            return redirect()->route('keranjang')->withErrors(['meja' => 'Isi nomor meja Anda dulu sebelum checkout.']);
+            return redirect()->route('keranjang')->withErrors(['meja' => 'Scan QR di meja Anda sebelum checkout.']);
         }
         if (!$cart) {
             return redirect()->route('keranjang')->withErrors(['keranjang' => 'Keranjang masih kosong.']);

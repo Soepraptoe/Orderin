@@ -1,5 +1,5 @@
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 :root{--ink:#2e2d2d;--muted:#71717a;--line:#e4e4e7;--lime:#b3ff51;--green:#16a34a;--paper:#fafafa;--bg:#fff;--dark:#121212}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg)}
@@ -17,6 +17,30 @@ h2{font-size:18px;margin:20px 0 8px}
 label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
 input,select{font:inherit;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
 input:focus,button:focus-visible,a:focus-visible{outline:3px solid #8fd1a4;outline-offset:1px}
+.auth-login{min-height:100vh;background:#f4f4f5}
+.auth-login .top{display:none}
+.auth-login .wrap{max-width:none;min-height:100vh;padding:0;display:flex;flex-direction:column}
+.auth-login-header{width:min(100%,480px);margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between}
+.auth-login-back{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#f4f4f5;text-decoration:none;font-size:13px;font-weight:700}
+.auth-login-back svg{width:16px;height:16px}
+.auth-login-brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:800}
+.auth-login-brand-mark{width:28px;height:28px;border-radius:8px;background:var(--lime);display:grid;place-items:center}
+.auth-login-brand-mark svg{width:15px;height:15px}
+.auth-login-brand-dot{color:var(--lime)}
+.auth-login-main{width:100%;flex:1;display:grid;place-items:center;padding:24px 16px}
+.auth-login-card{width:min(100%,440px);padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.auth-login-icon{width:44px;height:44px;border-radius:16px;background:var(--lime);display:grid;place-items:center}
+.auth-login-icon svg{width:22px;height:22px}
+.auth-login-title{margin:16px 0 4px;font-size:20px;line-height:28px}
+.auth-login-description{margin:0;color:var(--muted);font-size:13px;line-height:18px}
+.auth-login-form{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.auth-login-form label{gap:6px;font-size:12px}
+.auth-login-input{position:relative}
+.auth-login-input svg{position:absolute;left:14px;top:14px;width:16px;height:16px;color:var(--muted);pointer-events:none}
+.auth-login-input input{height:44px;min-height:44px;padding:0 14px 0 40px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px}
+.auth-login-button{width:100%;height:48px;min-height:48px;border:0;border-radius:12px;background:var(--lime);color:var(--ink);font:700 14px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.auth-login-button:hover{background:#a4f23d}
+.auth-login .err{margin:0 0 16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:2px solid var(--green);border-radius:8px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--green-d)}
 .btn.ghost{background:var(--paper);color:var(--green-d)}
@@ -52,6 +76,8 @@ th{border-bottom:2px solid var(--ink)}
 .nav{display:flex;gap:6px;flex-wrap:wrap}
 .nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600}
 .nav a.aktif{background:var(--green);color:#fff}
+.admin-account{display:flex;align-items:center;gap:8px;padding-left:8px}
+.admin-account-name{font-size:14px;font-weight:700}
 form.inline{display:inline}
 .aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -82,8 +108,6 @@ form.inline{display:inline}
 .tenant-tab.active:after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--lime)}
 .online-dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
 .menu-main{max-width:1200px;margin:auto;padding:20px 32px 110px}
-.table-picker{margin-bottom:12px}
-.table-picker .card{max-width:none;margin:0!important}
 .menu-alert{max-width:none;margin:0 0 12px}
 .tenant-card{min-height:112px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fafafa;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between}
 .tenant-info{display:flex;align-items:flex-start;gap:12px}

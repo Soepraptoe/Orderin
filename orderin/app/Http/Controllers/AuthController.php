@@ -6,79 +6,95 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
+    public function formLogin()
+    {
+        if (Auth::check()) {
+            return $this->redirectByRole(Auth::user()->role);
+        }
+
+        return view('auth.login');
+    }
+
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
+        if (!Auth::attempt($credentials)) {
+            return back()->withInput($request->only('email'))
+                ->withErrors(['email' => 'Email atau password salah.']);
+        }
+
+        $request->session()->regenerate();
+
+        return $this->redirectByRole(Auth::user()->role);
+    }
+
     public function formDaftar()
     {
-        if (Auth::check() && Auth::user()->role === 'pembeli') {
-            return redirect()->route('menu');
+        if (Auth::check()) {
+            return $this->redirectByRole(Auth::user()->role);
         }
+
         return view('daftar');
     }
 
-    // Pembeli tanpa password: nama + email saja (lihat OQ-2 di PRD).
     public function daftar(Request $request)
     {
         $data = $request->validate([
             'name' => 'required|string|min:2|max:50',
             'email' => 'required|email|max:100',
+            'password' => 'required|string|min:8|confirmed',
         ], [
             'name.required' => 'Nama wajib diisi.',
             'name.min' => 'Nama minimal 2 huruf.',
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email belum benar.',
+            'password.required' => 'Password wajib diisi.',
+            'password.min' => 'Password minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ]);
 
         $user = User::where('email', $data['email'])->first();
 
         if ($user && $user->role !== 'pembeli') {
-            return back()->withInput()->withErrors(['email' => 'Email ini tidak bisa dipakai untuk memesan.']);
+            return back()->withInput()->withErrors(['email' => 'Email ini sudah digunakan akun admin.']);
         }
 
-        if (!$user) {
-            $user = new User();
-            $user->forceFill([
-                'name' => $data['name'],
-                'email' => $data['email'],
-                'password' => Hash::make(Str::random(40)),
-                'role' => 'pembeli',
-            ])->save();
+        if ($user) {
+            return back()->withInput()->withErrors(['email' => 'Email ini sudah terdaftar. Silakan masuk.']);
         }
 
-        Auth::login($user, true);
+        $user = new User();
+        $user->forceFill([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+            'role' => 'pembeli',
+        ])->save();
+
+        Auth::login($user);
         $request->session()->regenerate();
 
         return redirect()->intended(route('menu'));
     }
 
-    public function formAdmin()
-    {
-        return view('admin.login');
-    }
-
-    public function loginAdmin(Request $request)
-    {
-        $cred = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
-
-        if (Auth::attempt($cred + ['role' => 'admin'])) {
-            $request->session()->regenerate();
-            return redirect()->route('admin.pesanan');
-        }
-
-        return back()->withInput($request->only('email'))
-            ->withErrors(['email' => 'Email atau password salah.']);
-    }
-
-    public function logoutAdmin(Request $request)
+    public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('admin.login');
+
+        return redirect()->route('login');
+    }
+
+    private function redirectByRole(string $role)
+    {
+        return redirect()->route($role === 'admin' ? 'admin.pesanan' : 'menu');
     }
 }

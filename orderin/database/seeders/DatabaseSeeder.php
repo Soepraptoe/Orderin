@@ -36,5 +36,20 @@ class DatabaseSeeder extends Seeder
                 Menu::create(['nama_menu' => $nama, 'kategori' => $kat, 'harga' => $harga, 'stok' => $stok, 'is_active' => true]);
             }
         }
+
+        $camilan = [
+            ['Dimsum Ayam', 12000, 20],
+            ['Kentang Goreng', 10000, 25],
+            ['Cireng', 8000, 20],
+            ['Sosis Bakar', 10000, 20],
+            ['Tahu Crispy', 8000, 20],
+        ];
+
+        foreach ($camilan as [$nama, $harga, $stok]) {
+            Menu::firstOrCreate(
+                ['nama_menu' => $nama, 'kategori' => 'Camilan'],
+                ['harga' => $harga, 'stok' => $stok, 'is_active' => true]
+            );
+        }
     }
 }

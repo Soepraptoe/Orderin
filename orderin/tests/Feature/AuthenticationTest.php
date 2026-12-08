@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Models\Menu;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -160,5 +162,21 @@ class AuthenticationTest extends TestCase
             ->assertRedirect(route('login'));
 
         $this->assertGuest();
+    }
+
+    public function test_database_seeder_adds_camilan_items_without_duplicates(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertDatabaseHas('menus', [
+            'nama_menu' => 'Dimsum Ayam',
+            'kategori' => 'Camilan',
+        ]);
+        $this->assertDatabaseHas('menus', [
+            'nama_menu' => 'Kentang Goreng',
+            'kategori' => 'Camilan',
+        ]);
+        $this->assertSame(5, Menu::where('kategori', 'Camilan')->count());
     }
 }

@@ -15,7 +15,9 @@ class AuthenticationTest extends TestCase
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('Masuk ke ORDERIN!');
+            ->assertSee('Masuk ke ORDERIN!')
+            ->assertSee('auth-login-brand')
+            ->assertDontSee('Kembali ke Kantin');
 
         $this->get('/admin/login')
             ->assertRedirect(route('login'));

@@ -3,10 +3,6 @@
 @section('body-class', 'auth-login')
 @section('content')
 <header class="auth-login-header">
-    <a class="auth-login-back" href="{{ route('menu') }}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h11"/></svg>
-        Kembali ke Kantin
-    </a>
     <a class="auth-login-brand" href="{{ route('menu') }}" aria-label="ORDERIN!">
         <span class="auth-login-brand-mark" aria-hidden="true">
             <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="5" height="5" rx="1"/><rect x="10" y="1" width="5" height="5" rx="1"/><rect x="1" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/></svg>

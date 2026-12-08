@@ -20,9 +20,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #8fd1a4;outli
 .auth-login{min-height:100vh;background:#f4f4f5}
 .auth-login .top{display:none}
 .auth-login .wrap{max-width:none;min-height:100vh;padding:0;display:flex;flex-direction:column}
-.auth-login-header{width:min(100%,480px);margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:space-between}
-.auth-login-back{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#f4f4f5;text-decoration:none;font-size:13px;font-weight:700}
-.auth-login-back svg{width:16px;height:16px}
+.auth-login-header{width:min(100%,480px);margin:0 auto;padding:16px;display:flex;align-items:center;justify-content:flex-start}
 .auth-login-brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:800}
 .auth-login-brand-mark{width:28px;height:28px;border-radius:8px;background:var(--lime);display:grid;place-items:center}
 .auth-login-brand-mark svg{width:15px;height:15px}

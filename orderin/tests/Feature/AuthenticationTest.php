@@ -4,8 +4,11 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\Menu;
+use App\Models\Promo;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -178,5 +181,60 @@ class AuthenticationTest extends TestCase
             'kategori' => 'Camilan',
         ]);
         $this->assertSame(5, Menu::where('kategori', 'Camilan')->count());
+    }
+
+    public function test_admin_can_upload_a_promo_slide(): void
+    {
+        $admin = new User();
+        $admin->forceFill([
+            'name' => 'Admin',
+            'email' => 'admin@example.test',
+            'password' => Hash::make('admin-secret'),
+            'role' => 'admin',
+        ])->save();
+
+        $storedImage = null;
+        try {
+            $this->actingAs($admin)
+                ->from(route('admin.promo'))
+                ->post(route('admin.promo.update', 1), [
+                    'gambar' => UploadedFile::fake()->create('promo.jpg', 10)->mimeType('image/jpeg'),
+                ])
+                ->assertRedirect(route('admin.promo'));
+
+            $promo = Promo::where('slot', 1)->firstOrFail();
+            $storedImage = $promo->gambar;
+            $this->assertFileExists(public_path('uploads/promos/' . $storedImage));
+        } finally {
+            if ($storedImage) {
+                File::delete(public_path('uploads/promos/' . $storedImage));
+            }
+        }
+    }
+
+    public function test_menu_carousel_renders_promo_slides_with_optional_mobile_crops(): void
+    {
+        $customer = new User();
+        $customer->forceFill([
+            'name' => 'Pelanggan',
+            'email' => 'customer@example.test',
+            'password' => Hash::make('customer-secret'),
+            'role' => 'pembeli',
+        ])->save();
+
+        foreach (range(1, 3) as $slot) {
+            Promo::create([
+                'slot' => $slot,
+                'gambar' => "promo_{$slot}.webp",
+                'gambar_mobile' => "promo_{$slot}_mobile.webp",
+            ]);
+        }
+
+        $response = $this->actingAs($customer)->get(route('menu'))->assertOk();
+        $response->assertSee('data-promo-interval="3000"', false)
+            ->assertSee('promo_1.webp')
+            ->assertSee('promo_1_mobile.webp');
+
+        $this->assertSame(3, substr_count($response->getContent(), 'class="promo-slide"'));
     }
 }

@@ -16,7 +16,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8.5a2 2 0 0 1 4 0V10"/></svg>
         </div>
         <h1 class="auth-login-title" id="auth-login-title">Masuk ke ORDERIN!</h1>
-        <p class="auth-login-description">Masuk sebagai pelanggan untuk memesan atau admin untuk mengelola kantin.</p>
+        <p class="auth-login-description">masukkan email dan password</p>
 
         @if($errors->any())
             <div class="err" role="alert">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>
@@ -25,17 +25,17 @@
         <form method="POST" action="{{ route('login') }}" class="auth-login-form">
             @csrf
             <label>
-                Email <span class="auth-login-description">Admin menggunakan email sebagai username.</span>
+                Email
                 <span class="auth-login-input">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                    <input type="email" name="email" value="{{ old('email') }}" autocomplete="username" placeholder="nama@email.com" required>
+                    <input type="email" name="email" value="{{ old('email') }}" autocomplete="username" placeholder="Email Address" required>
                 </span>
             </label>
             <label>
                 Password
                 <span class="auth-login-input">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-                    <input type="password" name="password" autocomplete="current-password" required>
+                    <input type="password" name="password" autocomplete="current-password" placeholder="Password" required>
                 </span>
             </label>
             <button type="submit" class="auth-login-button">Masuk</button>

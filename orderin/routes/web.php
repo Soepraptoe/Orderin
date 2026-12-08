@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminMenuController;
+use App\Http\Controllers\AdminPromoController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PembeliController;
 use App\Http\Middleware\AdminOnly;
@@ -42,4 +43,6 @@ Route::middleware(AdminOnly::class)->prefix('admin')->name('admin.')->group(func
     Route::get('/menu/{menu}/ubah', [AdminMenuController::class, 'edit'])->name('menu.ubah');
     Route::post('/menu/{menu}', [AdminMenuController::class, 'update'])->name('menu.perbarui');
     Route::post('/menu/{menu}/toggle', [AdminMenuController::class, 'toggle'])->name('menu.toggle');
+    Route::get('/promo', [AdminPromoController::class, 'index'])->name('promo');
+    Route::post('/promo/{slot}', [AdminPromoController::class, 'update'])->where('slot', '[1-3]')->name('promo.update');
 });

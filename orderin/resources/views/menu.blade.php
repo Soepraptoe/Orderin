@@ -8,7 +8,22 @@
     $namaPelanggan = explode(' ', trim($namaPelanggan))[0];
 @endphp
 
-<div class="menu-hero">
+<div class="menu-hero{{ $promos->isNotEmpty() ? ' has-promos' : '' }}"
+     @if($promos->count() > 1) data-promo-carousel data-promo-interval="3000" role="region" aria-label="Promo kantin" @endif>
+    @if($promos->isNotEmpty())
+        <div class="promo-track" data-promo-track>
+            @foreach($promos as $promo)
+                <div class="promo-slide" aria-hidden="{{ $loop->first ? 'false' : 'true' }}">
+                    <picture>
+                        @if($promo->gambar_mobile)
+                            <source media="(max-width: 640px)" srcset="{{ asset('uploads/promos/' . $promo->gambar_mobile) }}">
+                        @endif
+                        <img src="{{ asset('uploads/promos/' . $promo->gambar) }}" alt="Promo kantin {{ $loop->iteration }}">
+                    </picture>
+                </div>
+            @endforeach
+        </div>
+    @endif
     <div class="menu-nav">
         <a class="brand" href="{{ route('menu') }}" aria-label="Orderin beranda">
             <span class="brand-mark" aria-hidden="true">
@@ -104,4 +119,25 @@
         <strong>Rp{{ number_format($total, 0, ',', '.') }}</strong>
     </a>
 </div>
+@if($promos->count() > 1)
+    <script>
+        (() => {
+            const carousel = document.querySelector('[data-promo-carousel]');
+            const track = carousel && carousel.querySelector('[data-promo-track]');
+            if (!carousel || !track) return;
+
+            const slides = Array.from(track.querySelectorAll('.promo-slide'));
+            if (slides.length < 2) return;
+
+            let activeSlide = 0;
+            window.setInterval(() => {
+                activeSlide = (activeSlide + 1) % slides.length;
+                track.style.transform = `translateX(-${activeSlide * 100}%)`;
+                slides.forEach((slide, index) => {
+                    slide.setAttribute('aria-hidden', index === activeSlide ? 'false' : 'true');
+                });
+            }, Number(carousel.dataset.promoInterval));
+        })();
+    </script>
+@endif
 @endsection

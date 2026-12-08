@@ -14,6 +14,7 @@
         <a href="{{ route('admin.pesanan') }}" class="{{ request()->routeIs('admin.pesanan') ? 'aktif' : '' }}">Pesanan</a>
         <a href="{{ route('admin.laporan') }}" class="{{ request()->routeIs('admin.laporan') ? 'aktif' : '' }}">Laporan</a>
         <a href="{{ route('admin.menu') }}" class="{{ request()->routeIs('admin.menu*') ? 'aktif' : '' }}">Menu</a>
+        <a href="{{ route('admin.promo') }}" class="{{ request()->routeIs('admin.promo*') ? 'aktif' : '' }}">Promo</a>
         <div class="admin-account">
             <span class="admin-account-name">{{ auth()->user()->name }}</span>
             <form class="inline" method="POST" action="{{ route('keluar') }}">@csrf<button class="btn ghost kecil">Keluar</button></form>

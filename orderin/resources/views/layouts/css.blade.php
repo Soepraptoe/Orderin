@@ -83,6 +83,13 @@ form.inline{display:inline}
 .menu-page .top{display:none}
 .menu-page .wrap{max-width:none;padding:0}
 .menu-hero{height:268px;background:linear-gradient(180deg,rgba(18,18,18,.68) 0%,rgba(18,18,18,.34) 45%,rgba(18,18,18,.86) 100%),linear-gradient(135deg,#6c7468,#252c27);position:relative;color:#fff}
+.menu-hero.has-promos{overflow:hidden;background:#252c27}
+.menu-hero.has-promos:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,18,18,.68) 0%,rgba(18,18,18,.34) 45%,rgba(18,18,18,.86) 100%);pointer-events:none}
+.promo-track{position:absolute;inset:0;z-index:0;display:flex;transition:transform .65s ease}
+.promo-slide{flex:0 0 100%;width:100%;height:100%}
+.promo-slide picture,.promo-slide img{display:block;width:100%;height:100%}
+.promo-slide img{object-fit:cover;object-position:center}
+.menu-nav,.hero-copy{position:relative;z-index:2}
 .menu-nav{max-width:1200px;height:64px;margin:auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:800}
 .brand-mark{width:28px;height:28px;border-radius:8px;background:var(--lime);display:grid;place-items:center}
@@ -128,6 +135,13 @@ form.inline{display:inline}
 .cart-bar{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:12px 32px;background:rgba(250,250,250,.96);border-top:1px solid var(--line);backdrop-filter:blur(12px)}
 .cart-bar a{max-width:1136px;height:44px;margin:auto;padding:0 18px;border-radius:12px;background:var(--lime);color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:space-between;font-weight:700}
 .menu-empty{padding:20px 0}
+.promo-admin-card{gap:12px}
+.promo-admin-card h2{margin:0}
+.promo-admin-previews{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.promo-admin-previews figure{min-width:0;margin:0}
+.promo-admin-preview{height:112px;border-radius:8px;background:#f4f4f5;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px;text-align:center;padding:8px}
+.promo-admin-preview img{width:100%;height:100%;object-fit:cover}
+.promo-admin-previews figcaption{padding-top:4px;color:var(--muted);font-size:12px}
 
 @media (max-width:900px){
     .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

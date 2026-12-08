@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Menu;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Promo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -32,10 +33,11 @@ class PembeliController extends Controller
             ->when($kategori, fn ($q) => $q->where('kategori', $kategori))
             ->orderBy('kategori')->orderBy('nama_menu')->get();
         $daftarKategori = Menu::where('is_active', true)->distinct()->orderBy('kategori')->pluck('kategori');
+        $promos = Promo::orderBy('slot')->get();
 
         [$jumlahItem, $total] = $this->ringkasKeranjang();
 
-        return view('menu', compact('menus', 'daftarKategori', 'kategori', 'jumlahItem', 'total'));
+        return view('menu', compact('menus', 'daftarKategori', 'kategori', 'jumlahItem', 'total', 'promos'));
     }
 
     public function tambah(Request $request)

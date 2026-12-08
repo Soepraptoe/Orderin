@@ -6,13 +6,13 @@
 @section('content')
 @php $tahap = ['menunggu_pembayaran' => 0, 'diproses' => 1, 'siap_diambil' => 2, 'selesai' => 3][$order->status] ?? -1; @endphp
 <h1>Pesanan {{ $order->kode_pesanan }}</h1>
-<p class="muted">Meja {{ $order->nomor_meja }} &middot; Rp {{ number_format($order->total_harga, 0, ',', '.') }}</p>
+<p class="muted">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</p>
 
 @if($order->status === 'siap_diambil')
     <div class="siap">
         <div>Pesanan siap diambil</div>
         <div class="besar">{{ $order->user->name }}</div>
-        <div>{{ $order->kode_pesanan }} &middot; Meja {{ $order->nomor_meja }}</div>
+        <div>{{ $order->kode_pesanan }}</div>
         <div class="muted" style="margin:8px 0 0">Silakan ambil di kasir</div>
     </div>
 @elseif($order->status === 'dibatalkan')

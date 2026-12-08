@@ -11,9 +11,6 @@
 @if(!request()->routeIs('login'))
     <header class="top">
         <a class="logo" href="{{ route('menu') }}">ORDERIN!</a>
-        @if(session('meja'))
-            <span class="chip">Meja {{ session('meja') }}</span>
-        @endif
     </header>
 @endif
 <main class="wrap">

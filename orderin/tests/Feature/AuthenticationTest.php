@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\Menu;
+use App\Models\Order;
 use App\Models\Promo;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -108,7 +109,7 @@ class AuthenticationTest extends TestCase
         $this->assertDatabaseMissing('users', ['id' => $customer->id]);
     }
 
-    public function test_customer_table_is_set_by_scanning_a_table_qr(): void
+    public function test_customer_qr_link_opens_menu_without_setting_a_table(): void
     {
         $customer = new User();
         $customer->forceFill([
@@ -131,6 +132,7 @@ class AuthenticationTest extends TestCase
 
         $this->get(route('keranjang'))
             ->assertOk()
+            ->assertDontSee('Scan QR di meja')
             ->assertDontSee('aria-label="Keluar"', false);
 
         $this->post(route('keluar'))
@@ -141,7 +143,48 @@ class AuthenticationTest extends TestCase
 
         $this->get(route('scan', ['meja' => 12]))
             ->assertRedirect(route('menu'))
-            ->assertSessionHas('meja', 12);
+            ->assertSessionMissing('meja');
+    }
+
+    public function test_customer_can_checkout_without_scanning_a_qr(): void
+    {
+        $customer = new User();
+        $customer->forceFill([
+            'name' => 'Pelanggan',
+            'email' => 'customer@example.test',
+            'password' => Hash::make('customer-secret'),
+            'role' => 'pembeli',
+        ])->save();
+
+        $menu = new Menu();
+        $menu->forceFill([
+            'nama_menu' => 'Nasi Goreng',
+            'kategori' => 'Makanan',
+            'harga' => 8000,
+            'stok' => 5,
+            'is_active' => true,
+        ])->save();
+
+        $this->actingAs($customer)
+            ->post(route('keranjang.tambah'), ['menu_id' => $menu->id])
+            ->assertRedirect();
+
+        $this->get(route('keranjang'))
+            ->assertOk()
+            ->assertSee('Checkout')
+            ->assertDontSee('Scan QR di meja')
+            ->assertDontSee('value="checkout" disabled', false);
+
+        $this->post(route('keranjang.simpan'), [
+            'items' => [$menu->id => ['qty' => 1, 'catatan' => '']],
+            'aksi' => 'checkout',
+        ])->assertRedirect(route('bayar', Order::firstOrFail()));
+
+        $this->assertDatabaseHas('orders', [
+            'user_id' => $customer->id,
+            'nomor_meja' => null,
+            'total_harga' => 8000,
+        ]);
     }
 
     public function test_admin_header_shows_account_name_and_logout_action(): void

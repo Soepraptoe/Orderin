@@ -11,7 +11,7 @@
 <div class="grid3">
 @foreach($aktif as $o)
     <div class="card">
-        <div class="baris"><b style="font-size:18px">{{ $o->kode_pesanan }} &middot; Meja {{ $o->nomor_meja }}</b><span class="chip">{{ $o->label }}</span></div>
+        <div class="baris"><b style="font-size:18px">{{ $o->kode_pesanan }}</b><span class="chip">{{ $o->label }}</span></div>
         <div class="nama">{{ $o->user->name }}</div>
         <div class="muted">Dibayar {{ $o->dibayar_at->format('H:i') }}</div>
         @foreach($o->items as $i)
@@ -36,7 +36,7 @@
 <h2>Menunggu pembayaran</h2>
 @forelse($menunggu as $o)
     <div class="baris" style="padding:6px 0;border-bottom:1px solid var(--line)">
-        <span>{{ $o->kode_pesanan }} &middot; Meja {{ $o->nomor_meja }} &middot; {{ $o->user->name }}</span>
+        <span>{{ $o->kode_pesanan }} &middot; {{ $o->user->name }}</span>
         <span>Rp {{ number_format($o->total_harga, 0, ',', '.') }}</span>
     </div>
 @empty

@@ -5,7 +5,7 @@
 @forelse($orders as $o)
     <div class="card" style="margin-bottom:10px">
         <div class="baris"><b>{{ $o->kode_pesanan }}</b><span class="chip">{{ $o->label }}</span></div>
-        <span class="muted">{{ $o->created_at->format('d M Y H:i') }} &middot; Meja {{ $o->nomor_meja }}</span>
+        <span class="muted">{{ $o->created_at->format('d M Y H:i') }}</span>
         @foreach($o->items as $i)<div>{{ $i->jumlah }}x {{ $i->menu->nama_menu }}</div>@endforeach
         <div class="baris"><b>Total</b><b>Rp {{ number_format($o->total_harga, 0, ',', '.') }}</b></div>
         <a class="btn ghost kecil" href="{{ route('status', $o) }}">Lihat status</a>

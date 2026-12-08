@@ -11,16 +11,10 @@ use Illuminate\Support\Facades\DB;
 
 class PembeliController extends Controller
 {
-    private const MAKS_MEJA = 50;      // OQ-5: ganti sesuai jumlah meja asli
     private const MENIT_BAYAR = 10;    // OQ-4: batas waktu bayar
 
-    // /m/5 : QR di meja 5
     public function scan($meja)
     {
-        if (!ctype_digit((string) $meja) || (int) $meja < 1 || (int) $meja > self::MAKS_MEJA) {
-            return response()->view('meja-salah', [], 404);
-        }
-        session(['meja' => (int) $meja]);
         return redirect()->route('menu');
     }
 
@@ -88,16 +82,12 @@ class PembeliController extends Controller
     private function checkout()
     {
         $cart = session('cart', []);
-        $meja = session('meja');
 
-        if (!$meja) {
-            return redirect()->route('keranjang')->withErrors(['meja' => 'Scan QR di meja Anda sebelum checkout.']);
-        }
         if (!$cart) {
             return redirect()->route('keranjang')->withErrors(['keranjang' => 'Keranjang masih kosong.']);
         }
 
-        $hasil = DB::transaction(function () use ($cart, $meja) {
+        $hasil = DB::transaction(function () use ($cart) {
             $masalah = [];
             $baris = [];
 
@@ -124,7 +114,7 @@ class PembeliController extends Controller
             $order = Order::create([
                 'user_id' => auth()->id(),
                 'kode_pesanan' => 'A-' . str_pad($urut, 3, '0', STR_PAD_LEFT),
-                'nomor_meja' => $meja,
+                'nomor_meja' => null,
                 'total_harga' => $total,
                 'status' => 'menunggu_pembayaran',
                 'kedaluwarsa_at' => now()->addMinutes(self::MENIT_BAYAR),

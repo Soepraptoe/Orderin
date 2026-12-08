@@ -3,7 +3,7 @@
 @section('content')
 @php $sisa = max(0, $order->kedaluwarsa_at->timestamp - now()->timestamp); @endphp
 <h1>Bayar dengan QRIS</h1>
-<div class="card" style="text-align:center">Kode pesanan <b style="font-size:22px">{{ $order->kode_pesanan }}</b> &middot; Meja {{ $order->nomor_meja }}</div>
+<div class="card" style="text-align:center">Kode pesanan <b style="font-size:22px">{{ $order->kode_pesanan }}</b></div>
 <div class="qr">QR QRIS<br>(simulasi untuk demo)</div>
 <div class="muted" style="text-align:center">Nominal</div>
 <div class="nominal">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</div>

@@ -114,8 +114,11 @@ class AuthenticationTest extends TestCase
         $this->actingAs($customer)
             ->get(route('menu'))
             ->assertOk()
-            ->assertSee('SCAN QR MEJA')
-            ->assertSee('Scan QR di meja')
+            ->assertDontSee('SCAN QR MEJA')
+            ->assertDontSee('Scan QR di meja')
+            ->assertDontSee('QR Kantin Kampus')
+            ->assertDontSee('Pilihan favorit yang siap melengkapi aktivitas Anda di kampus.')
+            ->assertDontSee('Cari Semua Tenant')
             ->assertDontSee('name="meja"', false);
 
         $this->post('/meja', ['meja' => 12])->assertNotFound();

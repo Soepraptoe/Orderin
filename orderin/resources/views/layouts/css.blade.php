@@ -109,16 +109,6 @@ form.inline{display:inline}
 .online-dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
 .menu-main{max-width:1200px;margin:auto;padding:20px 32px 110px}
 .menu-alert{max-width:none;margin:0 0 12px}
-.tenant-card{min-height:112px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fafafa;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between}
-.tenant-info{display:flex;align-items:flex-start;gap:12px}
-.tenant-icon{width:44px;height:44px;flex:none;border-radius:12px;background:#f2ffe0;display:grid;place-items:center}
-.tenant-icon svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.7}
-.tenant-title{display:flex;align-items:center;gap:8px}
-.tenant-title h2{font-size:16px;margin:0}
-.open-badge{padding:2px 8px;border-radius:999px;background:#dcfce7;color:var(--green);font-size:11px;font-weight:700}
-.tenant-info p{font-size:12px;color:var(--muted);margin:2px 0 0}
-.tenant-meta{display:flex;gap:12px;margin-top:6px;color:var(--muted);font-size:11px;font-weight:600}
-.all-tenant-button{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#f4f4f5;text-decoration:none;display:inline-flex;align-items:center;font-size:12px;font-weight:700}
 .menu-heading{height:41px;padding-top:20px}
 .menu-heading h2{margin:0;color:var(--ink);font-size:14px;line-height:21px;text-transform:uppercase;letter-spacing:.35px}
 .menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:14px}
@@ -151,9 +141,6 @@ form.inline{display:inline}
     .hero-copy h1{font-size:22px;line-height:28px}
     .tenant-list{padding:0 16px}
     .menu-main{padding:16px 16px 100px}
-    .tenant-card{align-items:flex-start}
-    .tenant-info p{max-width:230px}
-    .all-tenant-button{display:none}
     .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .menu-photo{height:150px;margin:8px 8px 0}
     .menu-card-body{padding:8px}

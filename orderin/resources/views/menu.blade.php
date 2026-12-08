@@ -22,8 +22,6 @@
             </a>
             @if(session('meja'))
                 <span class="table-pill">#{{ str_pad(session('meja'), 3, '0', STR_PAD_LEFT) }}</span>
-            @else
-                <span class="table-pill">SCAN QR MEJA</span>
             @endif
             <a class="round-action" href="{{ route('keranjang') }}" aria-label="Keranjang">
                 <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 7H6M9 20h.01M17 20h.01"/></svg>
@@ -32,7 +30,6 @@
     </div>
     <div class="hero-copy">
         <div class="hero-tags">
-            <span class="tag tag-green">QR Kantin Kampus</span>
             <span class="tag tag-glass">Halo, {{ $namaPelanggan }}</span>
         </div>
         <h1>Kantin Kampus ORDERIN!</h1>
@@ -56,27 +53,6 @@
 <main class="menu-main">
     @if(session('ok'))<div class="ok menu-alert">{{ session('ok') }}</div>@endif
     @if($errors->any())<div class="err menu-alert">@foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach</div>@endif
-
-    @unless(session('meja'))
-        <p class="muted menu-alert">Scan QR di meja untuk mengisi nomor meja otomatis sebelum checkout.</p>
-    @endunless
-
-    <section class="tenant-card">
-        <div class="tenant-info">
-            <div class="tenant-icon">
-                <svg viewBox="0 0 24 24"><path d="M5 10h14l-1 10H6L5 10zm3-5h8l2 5H6l2-5zm3 9v2m4-2v2"/></svg>
-            </div>
-            <div>
-                <div class="tenant-title"><h2>{{ $tenant }}</h2><span class="open-badge">Buka</span></div>
-                <p>Pilihan favorit yang siap melengkapi aktivitas Anda di kampus.</p>
-                <div class="tenant-meta">
-                    <span>Booth Kampus</span>
-                    <span>Estimasi 3–5 mnt</span>
-                </div>
-            </div>
-        </div>
-        <a class="all-tenant-button" href="{{ route('menu') }}">Cari Semua Tenant</a>
-    </section>
 
     <div class="menu-heading">
         <h2>Menu {{ $tenant }} ({{ $menus->count() }})</h2>

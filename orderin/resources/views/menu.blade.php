@@ -51,8 +51,8 @@
         <div class="hero-tags">
             <span class="tag tag-glass">Halo, {{ $namaPelanggan }}</span>
         </div>
-        <h1>Kantin Kampus ORDERIN!</h1>
-        <p>Pilih tenant, pesan tanpa antre, bayar langsung via Midtrans QRIS.</p>
+        <h1>Halo Sobat Lapar!</h1>
+        <p>order tanpa ribet, bayar tanpa antre!!!</p>
     </div>
 </div>
 

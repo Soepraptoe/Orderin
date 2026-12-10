@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Menu;
 use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Http\Request;
@@ -19,7 +20,55 @@ class AdminController extends Controller
         $menunggu = Order::where('status', 'menunggu_pembayaran')
             ->with('user')->orderBy('created_at')->get();
 
-        return view('admin.pesanan', compact('aktif', 'menunggu'));
+        $hariIni = today();
+        $terbayarHariIni = Order::whereDate('dibayar_at', $hariIni)
+            ->whereIn('status', Order::TERBAYAR);
+
+        $ringkasan = [
+            'pendapatan_hari_ini' => (clone $terbayarHariIni)->sum('total_harga'),
+            'pesanan_hari_ini' => (clone $terbayarHariIni)->count(),
+            'diproses' => $aktif->where('status', 'diproses')->count(),
+            'siap_diambil' => $aktif->where('status', 'siap_diambil')->count(),
+            'menunggu_jumlah' => $menunggu->count(),
+            'menunggu_nominal' => $menunggu->sum('total_harga'),
+            'selesai_hari_ini' => Order::whereDate('updated_at', $hariIni)->where('status', 'selesai')->count(),
+            'batal_hari_ini' => Order::whereDate('dibatalkan_at', $hariIni)->where('status', 'dibatalkan')->count(),
+            'menu_aktif' => Menu::where('is_active', true)->count(),
+            'menu_total' => Menu::count(),
+        ];
+
+        $stokMenipis = Menu::where('is_active', true)
+            ->where('stok', '<=', 5)
+            ->orderBy('stok')
+            ->orderBy('nama_menu')
+            ->get();
+
+        $menuTerlaris = OrderItem::query()
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->join('menus', 'menus.id', '=', 'order_items.menu_id')
+            ->whereDate('orders.dibayar_at', $hariIni)
+            ->whereIn('orders.status', Order::TERBAYAR)
+            ->groupBy('menus.id', 'menus.nama_menu')
+            ->selectRaw('menus.nama_menu, SUM(order_items.jumlah) as jumlah, SUM(order_items.subtotal) as pendapatan')
+            ->orderByDesc('jumlah')
+            ->limit(5)
+            ->get();
+
+        $riwayatTerbaru = Order::with('user')
+            ->whereDate('updated_at', $hariIni)
+            ->whereIn('status', ['selesai', 'dibatalkan', 'kedaluwarsa'])
+            ->latest('updated_at')
+            ->limit(5)
+            ->get();
+
+        return view('admin.pesanan', compact(
+            'aktif',
+            'menunggu',
+            'ringkasan',
+            'stokMenipis',
+            'menuTerlaris',
+            'riwayatTerbaru'
+        ));
     }
 
     public function ubahStatus(Order $order)

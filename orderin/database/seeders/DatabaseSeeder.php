@@ -23,33 +23,40 @@ class DatabaseSeeder extends Seeder
         }
 
         // Menu contoh (placeholder). Ganti lewat web admin atau edit di sini.
-        if (Menu::count() === 0) {
-            $contoh = [
-                ['Makanan Contoh 1', 'Makanan', 15000, 20],
-                ['Makanan Contoh 2', 'Makanan', 18000, 15],
-                ['Makanan Contoh 3', 'Makanan', 12000, 3],
-                ['Minuman Contoh 1', 'Minuman', 5000, 30],
-                ['Minuman Contoh 2', 'Minuman', 8000, 25],
-                ['Minuman Contoh 3', 'Minuman', 10000, 0],
-            ];
-            foreach ($contoh as [$nama, $kat, $harga, $stok]) {
-                Menu::create(['nama_menu' => $nama, 'kategori' => $kat, 'harga' => $harga, 'stok' => $stok, 'is_active' => true]);
+        $contoh = [
+            ['Makanan Contoh 1', 'Makanan', 15000, 20, 'makanan-1.jpg'],
+            ['Makanan Contoh 2', 'Makanan', 18000, 15, 'makanan-2.jpg'],
+            ['Makanan Contoh 3', 'Makanan', 12000, 3, 'makanan-3.jpg'],
+            ['Minuman Contoh 1', 'Minuman', 5000, 30, 'minuman-1.jpg'],
+            ['Minuman Contoh 2', 'Minuman', 8000, 25, 'minuman-2.jpg'],
+            ['Minuman Contoh 3', 'Minuman', 10000, 0, 'minuman-3.jpg'],
+        ];
+        foreach ($contoh as [$nama, $kat, $harga, $stok, $gambar]) {
+            $menu = Menu::firstOrCreate(
+                ['nama_menu' => $nama, 'kategori' => $kat],
+                ['harga' => $harga, 'stok' => $stok, 'gambar' => $gambar, 'is_active' => true]
+            );
+            if (!$menu->gambar) {
+                $menu->update(['gambar' => $gambar]);
             }
         }
 
         $camilan = [
-            ['Dimsum Ayam', 12000, 20],
-            ['Kentang Goreng', 10000, 25],
-            ['Cireng', 8000, 20],
-            ['Sosis Bakar', 10000, 20],
-            ['Tahu Crispy', 8000, 20],
+            ['Dimsum Ayam', 12000, 20, 'dimsum-ayam.jpg'],
+            ['Kentang Goreng', 10000, 25, 'kentang-goreng.jpg'],
+            ['Cireng', 8000, 20, 'cireng.jpg'],
+            ['Sosis Bakar', 10000, 20, 'sosis-bakar.jpg'],
+            ['Tahu Crispy', 8000, 20, 'tahu-crispy.jpg'],
         ];
 
-        foreach ($camilan as [$nama, $harga, $stok]) {
-            Menu::firstOrCreate(
+        foreach ($camilan as [$nama, $harga, $stok, $gambar]) {
+            $menu = Menu::firstOrCreate(
                 ['nama_menu' => $nama, 'kategori' => 'Camilan'],
-                ['harga' => $harga, 'stok' => $stok, 'is_active' => true]
+                ['harga' => $harga, 'stok' => $stok, 'gambar' => $gambar, 'is_active' => true]
             );
+            if (!$menu->gambar) {
+                $menu->update(['gambar' => $gambar]);
+            }
         }
     }
 }

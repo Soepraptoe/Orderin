@@ -29,8 +29,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/riwayat', [PembeliController::class, 'riwayat'])->name('riwayat');
 });
 
-// Redirect older admin login links to the shared login page.
-Route::get('/admin/login', fn () => redirect()->route('login'))->name('admin.login');
+// Admin login uses the shared login form while keeping the admin URL available.
+Route::get('/admin/login', [AuthController::class, 'formLogin'])->name('admin.login');
 
 Route::middleware(AdminOnly::class)->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'pesanan'])->name('pesanan');

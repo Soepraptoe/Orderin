@@ -1,66 +1,143 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ORDERIN!
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi pemesanan makanan dan minuman kantin berbasis **Laravel 10**, **MySQL**, dan **Vite**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Prasyarat
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Pastikan komponen berikut sudah terpasang di perangkat kamu:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **PHP `^8.1`** (disarankan PHP 8.2 / 8.3) beserta ekstensi:
+  - `bcmath`, `ctype`, `curl`, `dom`, `fileinfo`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml`
+- **Composer**
+- **MySQL** atau **MariaDB**
+- **Node.js & npm**
 
-## Learning Laravel
+Contoh instalasi cepat di Ubuntu / Linux Mint:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```bash
+sudo apt update
+sudo apt install -y php8.3 php8.3-mbstring php8.3-xml php8.3-curl php8.3-bcmath php8.3-mysql composer mysql-server nodejs npm
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Panduan Instalasi (Dari Awal Clone)
 
-## Laravel Sponsors
+### 1. Clone Repository
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+```bash
+git clone https://github.com/Soepraptoe/Orderin.git
+cd Orderin
+```
 
-### Premium Partners
+### 2. Install Dependensi PHP & Frontend
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+```bash
+composer install
+npm install
+```
 
-## Contributing
+### 3. Konfigurasi Environment (`.env`)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Salin file `.env.example` menjadi `.env`, lalu generate application key:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Setup Database MySQL
 
-## Security Vulnerabilities
+Pastikan service MySQL sudah berjalan (`sudo systemctl enable --now mysql`), lalu buat database dan user baru:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+sudo mysql
+```
 
-## License
+Jalankan query berikut di prompt MySQL:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```sql
+CREATE DATABASE orderin;
+CREATE USER 'orderin_user'@'localhost' IDENTIFIED BY 'password123';
+GRANT ALL PRIVILEGES ON orderin.* TO 'orderin_user'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+```
+
+Sesuaikan bagian database di file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=orderin
+DB_USERNAME=orderin_user
+DB_PASSWORD=password123
+```
+
+### 5. Migrasi & Seeder Data Awal
+
+Jalankan migrasi tabel dan isi data awal (akun admin & contoh menu):
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+### 6. Build Aset Frontend (Vite)
+
+```bash
+npm run build
+```
+
+*(Jika sedang mengembangkan tampilan secara aktif dan butuh hot-reload, jalankan `npm run dev` di terminal terpisah.)*
+
+### 7. Jalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka browser dan akses: **`http://127.0.0.1:8000`**
+
+---
+
+## Akun Default & Rute Penting
+
+### Akun Admin Bawaan (dari `DatabaseSeeder`)
+
+- **Email:** `admin@orderin.test`
+- **Password:** `admin12345`
+
+> **Catatan:** Segera ganti password akun admin sebelum digunakan di lingkungan produksi.
+
+### Halaman Utama
+
+- **Pelanggan:**
+  - `/login` — Halaman masuk
+  - `/daftar` — Pendaftaran akun pelanggan
+  - `/menu` — Daftar menu & pemesanan
+  - `/keranjang` — Keranjang & checkout
+  - `/riwayat` — Riwayat pesanan
+- **Admin:**
+  - `/admin` — Dashboard pemantauan & pesanan masuk
+  - `/admin/laporan` — Laporan penjualan harian
+  - `/admin/menu` — Kelola menu & stok
+  - `/admin/promo` — Kelola banner promo
+
+---
+
+## Troubleshooting
+
+- **Tampilan berantakan / CSS tidak termuat setelah `git pull`:**
+  Jalankan ulang build Vite dan bersihkan cache view:
+  ```bash
+  npm run build
+  php artisan view:clear
+  ```
+- **Error `500 | SERVER ERROR` saat pertama kali dibuka:**
+  Pastikan file `.env` sudah dibuat dan `php artisan key:generate` sudah dijalankan.
+- **Error `SQLSTATE[HY000] [2002] Connection refused`:**
+  Pastikan service MySQL/MariaDB sedang berjalan dan konfigurasi `DB_*` di `.env` sudah benar.

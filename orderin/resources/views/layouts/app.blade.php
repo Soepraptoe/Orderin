@@ -8,6 +8,7 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="@yield('body-class')">
+@include('layouts.boot')
 @if(!request()->routeIs('login'))
     <header class="top">
         <a class="logo" href="{{ route('menu') }}">ORDERIN!</a>

@@ -8,6 +8,7 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+@include('layouts.boot')
 <header class="top">
     <a class="logo" href="{{ route('admin.pesanan') }}">ORDERIN! Admin</a>
     <nav class="nav">

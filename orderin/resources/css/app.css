@@ -1265,3 +1265,143 @@ form.inline {
         grid-template-columns: 1fr
     }
 }
+
+.boot-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 35%, #1f2b22 0%, var(--dark) 72%);
+    color: #fff;
+    transition: opacity .4s ease, transform .4s ease;
+}
+
+.boot-overlay.is-done {
+    opacity: 0;
+    transform: scale(1.03);
+    pointer-events: none;
+}
+
+.boot-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.boot-mark-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+}
+
+.boot-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    border: 2px solid rgba(179, 255, 81, .45);
+    animation: bootPulse 1.3s ease-out infinite;
+}
+
+.boot-mark {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: var(--lime);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 32px rgba(179, 255, 81, .28);
+    animation: bootPop .55s cubic-bezier(.22, 1.28, .36, 1) both;
+}
+
+.boot-mark svg {
+    width: 34px;
+    height: 34px;
+    fill: var(--ink);
+}
+
+.boot-brand {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    line-height: 1.1;
+    animation: bootSlideUp .5s .15s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.boot-brand span {
+    color: var(--lime);
+}
+
+.boot-tagline {
+    margin-top: 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .72);
+    animation: bootSlideUp .5s .25s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.boot-bar {
+    width: 160px;
+    height: 4px;
+    margin-top: 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    overflow: hidden;
+    animation: bootSlideUp .4s .3s ease both;
+}
+
+.boot-bar span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--green), var(--lime));
+    transform-origin: left center;
+    animation: bootProgress 1.15s .1s cubic-bezier(.4, 0, .2, 1) both;
+}
+
+@keyframes bootPop {
+    from {
+        opacity: 0;
+        transform: scale(.55) rotate(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes bootPulse {
+    0% {
+        opacity: .85;
+        transform: scale(.92);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.38);
+    }
+}
+
+@keyframes bootSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bootProgress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
